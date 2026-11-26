@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    image: ${IMAGE:-ipl-engine:local}
+    ports:
+      - "8000:8000"
+    environment:
+      SERVICE: api
+
+  dashboard:
+    image: ${IMAGE:-ipl-engine:local}
+    depends_on:
+      - api
+    command: ["streamlit", "run", "dashboard/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      SERVICE: dashboard
+      IPL_API_URL: http://api:8000
+    healthcheck:
+      disable: true
+
+  mlflow:
+    profiles: ["tracking"]
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    command: ["mlflow", "ui", "--backend-store-uri", "sqlite:////mlflow/mlflow.db", "--host", "0.0.0.0", "--port", "5000"]
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow.db:/mlflow/mlflow.db:ro

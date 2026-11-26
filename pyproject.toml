@@ -1,0 +1,19 @@
+[project]
+name = "ipl-engine"
+version = "1.0.0"
+description = "IPL Match Simulation & Strategy Engine: SQL warehouse, PyTorch delivery model, Monte Carlo simulator, bowling strategy, FastAPI + Streamlit"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 135
+target-version = "py311"
+extend-exclude = [".venv", "data", "mlruns"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning"]

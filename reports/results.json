@@ -1,0 +1,204 @@
+{
+  "warehouse": {
+    "seasons": 19,
+    "matches": 1243,
+    "deliveries": 295557,
+    "first_season": 2008,
+    "last_season": 2026
+  },
+  "model": {
+    "test_log_loss": 1.6076860427856445,
+    "test_log_loss_uncalibrated": 1.6093171834945679,
+    "test_log_loss_baseline_frequency": 1.6628842592713136,
+    "test_log_loss_baseline_context": 1.6386569599213654,
+    "val_log_loss": 1.5981215238571167,
+    "test_ece_uncalibrated": 0.009539775515455503,
+    "test_ece_calibrated": 0.008869574633429148,
+    "test_accuracy": 0.40677866885207514,
+    "temperature": 1.0747981071472168,
+    "n_train": 239443,
+    "n_val": 17001,
+    "n_test": 34166,
+    "improvement_vs_frequency_pct": 3.319426242561052
+  },
+  "simulation": {
+    "n_matches": 138,
+    "n_predictions": 1093,
+    "n_sims_per_query": 2000,
+    "ci_level": 0.9,
+    "overall_brier": 0.19455622672689843,
+    "overall_log_loss": 0.5653950048963878,
+    "overall_accuracy": 0.6925892040256175,
+    "in_play_brier_excl_prematch": 0.1860430545157068,
+    "first_innings_interval_coverage": 0.8958837772397095,
+    "first_innings_interval_coverage_all": 0.8747731397459165,
+    "checkpoints": {
+      "inn1_over0": {
+        "n": 138,
+        "brier": 0.2534698460144928,
+        "log_loss": 0.7014487526032331,
+        "accuracy": 0.5507246376811594,
+        "brier_coinflip": 0.25,
+        "score_mae": 32.33867753623188,
+        "interval_coverage": 0.8115942028985508,
+        "mean_interval_width": 108.68297101449275
+      },
+      "inn1_over6": {
+        "n": 138,
+        "brier": 0.247241678442029,
+        "log_loss": 0.6906845531184992,
+        "accuracy": 0.572463768115942,
+        "brier_coinflip": 0.25,
+        "score_mae": 21.18166304347826,
+        "interval_coverage": 0.8913043478260869,
+        "mean_interval_width": 85.93224637681159
+      },
+      "inn1_over10": {
+        "n": 138,
+        "brier": 0.24797245742753624,
+        "log_loss": 0.6984100633621873,
+        "accuracy": 0.6086956521739131,
+        "brier_coinflip": 0.25,
+        "score_mae": 16.745365942028982,
+        "interval_coverage": 0.8695652173913043,
+        "mean_interval_width": 70.05688405797102
+      },
+      "inn1_over15": {
+        "n": 137,
+        "brier": 0.23458597171532847,
+        "log_loss": 0.6720409958209324,
+        "accuracy": 0.6496350364963503,
+        "brier_coinflip": 0.25,
+        "score_mae": 10.097339416058395,
+        "interval_coverage": 0.927007299270073,
+        "mean_interval_width": 46.349635036496345
+      },
+      "inn2_over0": {
+        "n": 138,
+        "brier": 0.20864967527173914,
+        "log_loss": 0.6284549269704293,
+        "accuracy": 0.6956521739130435,
+        "brier_coinflip": 0.25
+      },
+      "inn2_over6": {
+        "n": 138,
+        "brier": 0.1416570982789855,
+        "log_loss": 0.4497009493323926,
+        "accuracy": 0.8043478260869565,
+        "brier_coinflip": 0.25
+      },
+      "inn2_over10": {
+        "n": 136,
+        "brier": 0.12357331433823529,
+        "log_loss": 0.38735061457441367,
+        "accuracy": 0.8161764705882353,
+        "brier_coinflip": 0.25
+      },
+      "inn2_over15": {
+        "n": 130,
+        "brier": 0.09265371298076923,
+        "log_loss": 0.276514957529181,
+        "accuracy": 0.8538461538461538,
+        "brier_coinflip": 0.25
+      }
+    },
+    "reliability": [
+      {
+        "bin": "0.0-0.1",
+        "n": 133,
+        "mean_pred": 0.03364473684210526,
+        "observed": 0.03759398496240601
+      },
+      {
+        "bin": "0.1-0.2",
+        "n": 72,
+        "mean_pred": 0.15012499999999998,
+        "observed": 0.08333333333333333
+      },
+      {
+        "bin": "0.2-0.3",
+        "n": 83,
+        "mean_pred": 0.2540963855421687,
+        "observed": 0.21686746987951808
+      },
+      {
+        "bin": "0.3-0.4",
+        "n": 101,
+        "mean_pred": 0.3537945544554456,
+        "observed": 0.36633663366336633
+      },
+      {
+        "bin": "0.4-0.5",
+        "n": 125,
+        "mean_pred": 0.451372,
+        "observed": 0.344
+      },
+      {
+        "bin": "0.5-0.6",
+        "n": 147,
+        "mean_pred": 0.5481377551020409,
+        "observed": 0.4897959183673469
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 114,
+        "mean_pred": 0.6455723684210527,
+        "observed": 0.5
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 118,
+        "mean_pred": 0.749252118644068,
+        "observed": 0.6186440677966102
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 102,
+        "mean_pred": 0.8487990196078433,
+        "observed": 0.5882352941176471
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 98,
+        "mean_pred": 0.9584234693877549,
+        "observed": 0.9285714285714286
+      }
+    ],
+    "benchmark": {
+      "n_sims": 10000,
+      "full_match_seconds_median": 3.945217100001173,
+      "full_match_sims_per_second": 2534.7147562543582,
+      "mid_chase_seconds": 0.7722405000095023
+    }
+  },
+  "strategy": {
+    "n_decisions": 1203,
+    "n_matches": 138,
+    "seasons": [
+      2025,
+      2026
+    ],
+    "innings": [
+      2
+    ],
+    "overs": [
+      11,
+      20
+    ],
+    "n_sims_per_option": 1000,
+    "mean_options_per_decision": 4.554447215295095,
+    "top1_agreement": 0.24771404821280132,
+    "top1_random_baseline": 0.2349523017852195,
+    "top2_agreement": 0.47381546134663344,
+    "top2_random_baseline": 0.469904603570439,
+    "mean_wp_gap_actual_vs_best": 0.007697423108894432,
+    "mean_wp_spread_best_vs_worst": 0.01659351620947631,
+    "decisions_with_gap_over_2pct": 132,
+    "mean_pred_runs_chosen": 9.978922693266833,
+    "mean_actual_runs_chosen": 9.674979218620116,
+    "spearman_pred_vs_actual_runs": 0.25175465900570626,
+    "mean_pred_wicket_prob": 0.35236076475477973,
+    "actual_wicket_rate": 0.31255195344970904,
+    "runtime_seconds": 468.1698775291443
+  }
+}

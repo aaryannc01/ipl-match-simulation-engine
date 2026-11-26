@@ -1,0 +1,15 @@
+{
+  "test_log_loss": 1.6076860427856445,
+  "test_log_loss_uncalibrated": 1.6093171834945679,
+  "test_log_loss_baseline_frequency": 1.6628842592713136,
+  "test_log_loss_baseline_context": 1.6386569599213654,
+  "val_log_loss": 1.5981215238571167,
+  "test_ece_uncalibrated": 0.009539775515455503,
+  "test_ece_calibrated": 0.008869574633429148,
+  "test_accuracy": 0.40677866885207514,
+  "temperature": 1.0747981071472168,
+  "n_train": 239443,
+  "n_val": 17001,
+  "n_test": 34166,
+  "improvement_vs_frequency_pct": 3.319426242561052
+}

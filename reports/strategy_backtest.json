@@ -1,0 +1,30 @@
+{
+  "n_decisions": 1203,
+  "n_matches": 138,
+  "seasons": [
+    2025,
+    2026
+  ],
+  "innings": [
+    2
+  ],
+  "overs": [
+    11,
+    20
+  ],
+  "n_sims_per_option": 1000,
+  "mean_options_per_decision": 4.554447215295095,
+  "top1_agreement": 0.24771404821280132,
+  "top1_random_baseline": 0.2349523017852195,
+  "top2_agreement": 0.47381546134663344,
+  "top2_random_baseline": 0.469904603570439,
+  "mean_wp_gap_actual_vs_best": 0.007697423108894432,
+  "mean_wp_spread_best_vs_worst": 0.01659351620947631,
+  "decisions_with_gap_over_2pct": 132,
+  "mean_pred_runs_chosen": 9.978922693266833,
+  "mean_actual_runs_chosen": 9.674979218620116,
+  "spearman_pred_vs_actual_runs": 0.25175465900570626,
+  "mean_pred_wicket_prob": 0.35236076475477973,
+  "actual_wicket_rate": 0.31255195344970904,
+  "runtime_seconds": 468.1698775291443
+}

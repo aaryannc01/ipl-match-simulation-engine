@@ -1,0 +1,10 @@
+.venv
+.git
+.github
+data
+mlruns
+mlflow.db
+tests
+**/__pycache__
+*.duckdb
+reports/*.csv

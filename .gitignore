@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+mlruns/
+mlflow.db
+*.duckdb
+*.duckdb.wal
+.env
+.claude/

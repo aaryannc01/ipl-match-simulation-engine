@@ -1,0 +1,12 @@
+# Runtime (warehouse, simulator, API, dashboard). Install PyTorch CPU first:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+duckdb==2.0.1
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+streamlit==1.67.0
+plotly==7.2.0
+requests==2.34.2

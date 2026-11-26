@@ -1,0 +1,150 @@
+{
+  "n_matches": 138,
+  "n_predictions": 1093,
+  "n_sims_per_query": 2000,
+  "ci_level": 0.9,
+  "overall_brier": 0.19455622672689843,
+  "overall_log_loss": 0.5653950048963878,
+  "overall_accuracy": 0.6925892040256175,
+  "in_play_brier_excl_prematch": 0.1860430545157068,
+  "first_innings_interval_coverage": 0.8958837772397095,
+  "first_innings_interval_coverage_all": 0.8747731397459165,
+  "checkpoints": {
+    "inn1_over0": {
+      "n": 138,
+      "brier": 0.2534698460144928,
+      "log_loss": 0.7014487526032331,
+      "accuracy": 0.5507246376811594,
+      "brier_coinflip": 0.25,
+      "score_mae": 32.33867753623188,
+      "interval_coverage": 0.8115942028985508,
+      "mean_interval_width": 108.68297101449275
+    },
+    "inn1_over6": {
+      "n": 138,
+      "brier": 0.247241678442029,
+      "log_loss": 0.6906845531184992,
+      "accuracy": 0.572463768115942,
+      "brier_coinflip": 0.25,
+      "score_mae": 21.18166304347826,
+      "interval_coverage": 0.8913043478260869,
+      "mean_interval_width": 85.93224637681159
+    },
+    "inn1_over10": {
+      "n": 138,
+      "brier": 0.24797245742753624,
+      "log_loss": 0.6984100633621873,
+      "accuracy": 0.6086956521739131,
+      "brier_coinflip": 0.25,
+      "score_mae": 16.745365942028982,
+      "interval_coverage": 0.8695652173913043,
+      "mean_interval_width": 70.05688405797102
+    },
+    "inn1_over15": {
+      "n": 137,
+      "brier": 0.23458597171532847,
+      "log_loss": 0.6720409958209324,
+      "accuracy": 0.6496350364963503,
+      "brier_coinflip": 0.25,
+      "score_mae": 10.097339416058395,
+      "interval_coverage": 0.927007299270073,
+      "mean_interval_width": 46.349635036496345
+    },
+    "inn2_over0": {
+      "n": 138,
+      "brier": 0.20864967527173914,
+      "log_loss": 0.6284549269704293,
+      "accuracy": 0.6956521739130435,
+      "brier_coinflip": 0.25
+    },
+    "inn2_over6": {
+      "n": 138,
+      "brier": 0.1416570982789855,
+      "log_loss": 0.4497009493323926,
+      "accuracy": 0.8043478260869565,
+      "brier_coinflip": 0.25
+    },
+    "inn2_over10": {
+      "n": 136,
+      "brier": 0.12357331433823529,
+      "log_loss": 0.38735061457441367,
+      "accuracy": 0.8161764705882353,
+      "brier_coinflip": 0.25
+    },
+    "inn2_over15": {
+      "n": 130,
+      "brier": 0.09265371298076923,
+      "log_loss": 0.276514957529181,
+      "accuracy": 0.8538461538461538,
+      "brier_coinflip": 0.25
+    }
+  },
+  "reliability": [
+    {
+      "bin": "0.0-0.1",
+      "n": 133,
+      "mean_pred": 0.03364473684210526,
+      "observed": 0.03759398496240601
+    },
+    {
+      "bin": "0.1-0.2",
+      "n": 72,
+      "mean_pred": 0.15012499999999998,
+      "observed": 0.08333333333333333
+    },
+    {
+      "bin": "0.2-0.3",
+      "n": 83,
+      "mean_pred": 0.2540963855421687,
+      "observed": 0.21686746987951808
+    },
+    {
+      "bin": "0.3-0.4",
+      "n": 101,
+      "mean_pred": 0.3537945544554456,
+      "observed": 0.36633663366336633
+    },
+    {
+      "bin": "0.4-0.5",
+      "n": 125,
+      "mean_pred": 0.451372,
+      "observed": 0.344
+    },
+    {
+      "bin": "0.5-0.6",
+      "n": 147,
+      "mean_pred": 0.5481377551020409,
+      "observed": 0.4897959183673469
+    },
+    {
+      "bin": "0.6-0.7",
+      "n": 114,
+      "mean_pred": 0.6455723684210527,
+      "observed": 0.5
+    },
+    {
+      "bin": "0.7-0.8",
+      "n": 118,
+      "mean_pred": 0.749252118644068,
+      "observed": 0.6186440677966102
+    },
+    {
+      "bin": "0.8-0.9",
+      "n": 102,
+      "mean_pred": 0.8487990196078433,
+      "observed": 0.5882352941176471
+    },
+    {
+      "bin": "0.9-1.0",
+      "n": 98,
+      "mean_pred": 0.9584234693877549,
+      "observed": 0.9285714285714286
+    }
+  ],
+  "benchmark": {
+    "n_sims": 10000,
+    "full_match_seconds_median": 3.945217100001173,
+    "full_match_sims_per_second": 2534.7147562543582,
+    "mid_chase_seconds": 0.7722405000095023
+  }
+}
