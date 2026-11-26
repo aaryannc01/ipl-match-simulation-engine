@@ -172,6 +172,43 @@ def matches(season: int | None = Query(None, ge=2008, le=2030)) -> list[dict]:
     return json.loads(df.to_json(orient="records"))
 
 
+@app.get("/teams")
+def teams() -> list[str]:
+    """Franchises active in the latest season (for building a new fixture)."""
+    with _lock:
+        return _store().teams()
+
+
+@app.get("/venues")
+def venues() -> list[dict]:
+    """Grounds used in the last three seasons, most-used first."""
+    with _lock:
+        df = _store().venues()
+    return json.loads(df.to_json(orient="records"))
+
+
+@app.get("/players")
+def players(team: str | None = None) -> list[dict]:
+    """Players active since the previous season, optionally for one team (regulars first)."""
+    with _lock:
+        df = _store().players(team)
+    return json.loads(df.to_json(orient="records"))
+
+
+@app.get("/teams/{team}/lineup")
+def lineup(team: str) -> dict:
+    """The batting order and bowlers a team used in its most recent match (player ids and names)."""
+    eng = _state["engine"]
+    with _lock:
+        try:
+            sheet = _store().recent_lineup(team)
+        except KeyError as e:
+            raise HTTPException(404, str(e)) from e
+    return {"team": team,
+            "batting_order": [{"id": p, "name": eng.name(p)} for p in sheet.batting_order],
+            "bowlers": [{"id": p, "name": eng.name(p)} for p in sheet.bowlers]}
+
+
 @app.get("/matches/{match_id}/state")
 def match_state(match_id: int, innings: int = Query(1, ge=1, le=2), over: int = Query(0, ge=0, le=19)) -> dict:
     with _lock:

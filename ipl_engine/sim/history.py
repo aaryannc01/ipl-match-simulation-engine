@@ -143,6 +143,55 @@ class HistoryStore:
         return MatchContext(venue_id=info.venue_id, season=info.season,
                             batting_first=first, batting_second=second, state=st)
 
+    # ------------------------------------------------------------------ lookups for new fixtures
+    def latest_season(self) -> int:
+        return int(self.con.execute("SELECT MAX(season) FROM dim_match").fetchone()[0])
+
+    def teams(self, since: int | None = None) -> list[str]:
+        """Teams that have played since ``since`` (default: the latest season), alphabetical."""
+        since = since or self.latest_season()
+        rows = self.con.execute(
+            """SELECT DISTINCT t.team_name FROM innings i JOIN dim_match m USING (match_id)
+               JOIN dim_team t ON t.team_id = i.batting_team_id WHERE m.season >= ? ORDER BY 1""",
+            [since]).fetchall()
+        return [r[0] for r in rows]
+
+    def venues(self, since: int | None = None) -> pd.DataFrame:
+        """Grounds used since ``since`` (default: three seasons back), most-used first."""
+        since = since or self.latest_season() - 2
+        return self.con.execute(
+            """SELECT v.venue_id, v.venue_name, v.city, COUNT(*) AS matches
+               FROM dim_match m JOIN dim_venue v USING (venue_id)
+               WHERE m.season >= ? GROUP BY ALL ORDER BY matches DESC, v.venue_name""",
+            [since]).df()
+
+    def players(self, team: str | None = None, since: int | None = None) -> pd.DataFrame:
+        """Players who appeared since ``since`` (default: previous season), optionally for one team.
+
+        Most frequent first, so a team's regulars head the list.
+        """
+        since = since or self.latest_season() - 1
+        return self.con.execute(
+            """SELECT p.player_id, p.player_name, COUNT(*) AS matches
+               FROM match_player mp JOIN dim_match m USING (match_id)
+               JOIN dim_team t ON t.team_id = mp.team_id JOIN dim_player p USING (player_id)
+               WHERE m.season >= ? AND (? IS NULL OR t.team_name = ?)
+               GROUP BY ALL ORDER BY matches DESC, p.player_name""",
+            [since, team, team]).df()
+
+    def recent_lineup(self, team: str) -> TeamSheet:
+        """Batting order and bowlers the team used in its most recent completed innings pair."""
+        r = self.con.execute(
+            """SELECT i.match_id, i.innings_no FROM innings i JOIN dim_match m USING (match_id)
+               JOIN dim_team t ON t.team_id = i.batting_team_id
+               WHERE t.team_name = ? AND i.innings_no IN (1, 2)
+               ORDER BY m.match_date DESC, m.match_id DESC LIMIT 1""", [team]).fetchone()
+        if r is None:
+            raise KeyError(f"team {team!r} not found")
+        mid, inn = int(r[0]), int(r[1])
+        d = self.deliveries(mid)
+        return self._sheet(mid, team, d[d.innings_no == inn], d[d.innings_no == 3 - inn])
+
     def actual_over(self, match_id: int, innings_no: int, over_no: int) -> dict | None:
         r = self.con.execute(
             "SELECT bowler_id, runs_conceded, wickets FROM v_over_bowler "

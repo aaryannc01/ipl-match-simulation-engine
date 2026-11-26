@@ -87,6 +87,17 @@ docker compose --profile tracking up mlflow     # MLflow UI :5000
 | POST | `/simulate` | win probability, projected scores and intervals |
 | POST | `/strategy/bowling` | ranked bowling options for the next over |
 | GET | `/matches/{id}/win-probability` | over-by-over win-probability worm |
+| GET | `/teams` | franchises active in the latest season |
+| GET | `/venues` | grounds used in the last three seasons |
+| GET | `/players?team=...` | players active since last season (a team's regulars first) |
+| GET | `/teams/{team}/lineup` | batting order and bowlers from the team's most recent match |
+
+### Predicting a match that hasn't been played
+In the dashboard, the **Predict a new match** tab sets up any fixture. Pick the two teams, the venue and the season; each XI is pre-filled from the team's latest match and can be edited. Then choose:
+* **Before the match:** win probability, projected totals and who should bowl the first over.
+* **Live: match in progress:** enter the score, wickets, overs, target, the batters at the crease, bowling figures and who bowled the last over. You get live win probability, the projected score range and the ranked bowling options for the next over.
+
+Keep the data current by re-running `python -m ipl_engine.warehouse.ingest` (Cricsheet adds new matches within a day or two), and retrain once a season.
 
 Replay a historical state:
 ```json

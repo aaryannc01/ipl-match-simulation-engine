@@ -112,3 +112,34 @@ def test_api(trained):
         r = client.post("/simulate", json=custom)
         assert r.status_code == 200, r.text
         assert client.post("/simulate", json={"n_sims": 200}).status_code == 422
+
+
+def test_new_fixture_from_recent_lineups(trained):
+    """Build an unplayed fixture from each team's latest XI and simulate it pre-match and live."""
+    from fastapi.testclient import TestClient
+
+    from ipl_engine.api.main import app
+    with TestClient(app) as client:
+        teams = client.get("/teams").json()
+        venues = client.get("/venues").json()
+        assert len(teams) >= 2 and venues
+        assert client.get("/players", params={"team": teams[0]}).json()
+        sheets = []
+        for t in teams[:2]:
+            lu = client.get(f"/teams/{t}/lineup").json()
+            assert len(lu["batting_order"]) >= 2 and lu["bowlers"]
+            sheets.append({"team": t, "batting_order": [p["id"] for p in lu["batting_order"]],
+                           "bowlers": [p["id"] for p in lu["bowlers"]]})
+        assert client.get("/teams/No Such Team/lineup").status_code == 404
+        ctx = {"venue_id": venues[0]["venue_id"], "season": 2027, "batting_first": sheets[0],
+               "batting_second": sheets[1], "state": {"innings_no": 1}}
+        r = client.post("/simulate", json={"context": ctx, "n_sims": 200, "seed": 0})
+        assert r.status_code == 200, r.text
+        assert r.json()["state"]["overs"] == "0.0"
+        bat2 = sheets[1]["batting_order"]
+        ctx["state"] = {"innings_no": 2, "runs": 100, "wickets": 2, "legal_balls": 72, "target": 170,
+                        "striker": bat2[2], "non_striker": bat2[3], "dismissed": bat2[:2],
+                        "last_over_bowler": sheets[0]["bowlers"][0]}
+        r = client.post("/strategy/bowling", json={"context": ctx, "n_sims": 100, "seed": 0})
+        assert r.status_code == 200, r.text
+        assert sheets[0]["bowlers"][0] not in [o["bowler_id"] for o in r.json()["options"]]
